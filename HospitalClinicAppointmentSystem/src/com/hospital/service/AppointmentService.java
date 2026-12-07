@@ -66,4 +66,17 @@ public class AppointmentService {
 
         publisher.notifyObservers("CANCELLED", appointment);
     }
+
+    public void completeAppointment(int appointmentId) {
+
+        Appointment appointment = repository
+            .findById(appointmentId)
+            .orElseThrow(() ->
+                new IllegalArgumentException("Appointment not found.")
+            );
+
+        appointment.complete();
+
+        publisher.notifyObservers("COMPLETED", appointment);
+    }
 }

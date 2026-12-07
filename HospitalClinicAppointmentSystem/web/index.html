@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital & Clinic Appointment System</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #182230;
+      --muted: #667085;
+      --border: #e4e7ec;
+      --primary: #0f766e;
+      --primary-hover: #0d5e58;
+      --primary-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #2563eb;
+      --info-soft: #eff6ff;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(16, 24, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-card .value {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      font-weight: 650;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #344054;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.22);
+      border-color: var(--primary);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 9px 14px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    .btn-cancel {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-cancel:hover { background: #fee2e2; }
+
+    .btn-complete {
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid #bfdbfe;
+    }
+
+    .btn-complete:hover { background: #dbeafe; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 650;
+    }
+
+    .badge-SCHEDULED { background: var(--primary-soft); color: var(--primary); }
+    .badge-CANCELLED { background: var(--danger-soft); color: var(--danger); }
+    .badge-COMPLETED { background: var(--info-soft); color: var(--info); }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      display: none;
+      z-index: 100;
+      max-width: 380px;
+    }
+
+    .toast.success {
+      background: #065f46;
+      color: #fff;
+      display: block;
+    }
+
+    .toast.error {
+      background: #991b1b;
+      color: #fff;
+      display: block;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0;
+    }
+
+    .subtext {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <header>
+      <div>
+        <h1>Hospital &amp; Clinic Appointment System</h1>
+        <p>Powered by <code>HospitalFacade</code> &middot; Java Standard Library Web UI</p>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="label">Total Appointments</div>
+        <div class="value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Scheduled</div>
+        <div class="value" id="stat-scheduled">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Completed</div>
+        <div class="value" id="stat-completed">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Patients / Doctors</div>
+        <div class="value" id="stat-people">0 / 0</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="stack">
+        <div class="card">
+          <h2>Book Appointment</h2>
+          <form id="book-form">
+            <div class="form-group">
+              <label for="patientId">Patient</label>
+              <select id="patientId" name="patientId" required></select>
+            </div>
+            <div class="form-group">
+              <label for="doctorId">Doctor</label>
+              <select id="doctorId" name="doctorId" required></select>
+            </div>
+            <div class="form-group">
+              <label for="dateTime">Date &amp; Time</label>
+              <input id="dateTime" name="dateTime" type="datetime-local" required />
+            </div>
+            <button type="submit" class="btn-primary">Book Appointment</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="patient-tab">Add Patient</button>
+            <button type="button" class="tab-btn" data-tab="doctor-tab">Add Doctor</button>
+          </div>
+
+          <form id="patient-tab" class="tab-panel">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pFirst">First Name</label>
+                <input id="pFirst" name="firstName" required />
+              </div>
+              <div class="form-group">
+                <label for="pLast">Last Name</label>
+                <input id="pLast" name="lastName" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pPhone">Phone</label>
+                <input id="pPhone" name="phone" placeholder="555-0100" />
+              </div>
+              <div class="form-group">
+                <label for="pEmail">Email</label>
+                <input id="pEmail" name="email" type="email" placeholder="patient@example.com" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Create Patient</button>
+          </form>
+
+          <form id="doctor-tab" class="tab-panel" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dFirst">First Name</label>
+                <input id="dFirst" name="firstName" required />
+              </div>
+              <div class="form-group">
+                <label for="dLast">Last Name</label>
+                <input id="dLast" name="lastName" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="dSpec">Specialization</label>
+              <input id="dSpec" name="specialization" placeholder="e.g. Dermatology" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dPhone">Phone</label>
+                <input id="dPhone" name="phone" placeholder="555-0200" />
+              </div>
+              <div class="form-group">
+                <label for="dEmail">Email</label>
+                <input id="dEmail" name="email" type="email" placeholder="doctor@hospital.com" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Create Doctor</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Appointments</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date &amp; Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appointments-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(message, type = 'success') {
+      toastEl.textContent = message;
+      toastEl.className = `toast ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.className = 'toast';
+      }, 3600);
+    }
+
+    function setDefaultDateTime() {
+      const dt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+      dt.setHours(10, 30, 0, 0);
+      const pad = n => String(n).padStart(2, '0');
+      const value = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+      document.getElementById('dateTime').value = value;
+    }
+
+    async function postForm(url, formData) {
+      const body = new URLSearchParams(formData);
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Request failed');
+      }
+      return data;
+    }
+
+    function formatDateTime(iso) {
+      return iso.replace('T', ' ').slice(0, 16);
+    }
+
+    function renderState(state) {
+      const patientSelect = document.getElementById('patientId');
+      const doctorSelect = document.getElementById('doctorId');
+      const prevPatient = patientSelect.value;
+      const prevDoctor = doctorSelect.value;
+
+      patientSelect.innerHTML = state.patients.map(p =>
+        `<option value="${p.id}">${escapeHtml(p.fullName)} (#${p.id})</option>`
+      ).join('');
+      if (prevPatient) patientSelect.value = prevPatient;
+
+      doctorSelect.innerHTML = state.doctors.map(d =>
+        `<option value="${d.id}">Dr. ${escapeHtml(d.fullName)} — ${escapeHtml(d.specialization)}</option>`
+      ).join('');
+      if (prevDoctor) doctorSelect.value = prevDoctor;
+
+      const scheduledCount = state.appointments.filter(a => a.status === 'SCHEDULED').length;
+      const completedCount = state.appointments.filter(a => a.status === 'COMPLETED').length;
+
+      document.getElementById('stat-total').textContent = state.appointments.length;
+      document.getElementById('stat-scheduled').textContent = scheduledCount;
+      document.getElementById('stat-completed').textContent = completedCount;
+      document.getElementById('stat-people').textContent = `${state.patients.length} / ${state.doctors.length}`;
+
+      const tbody = document.getElementById('appointments-body');
+      if (state.appointments.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">No appointments booked yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = state.appointments.map(a => `
+        <tr>
+          <td>#${a.id}</td>
+          <td>${escapeHtml(a.patientName)}</td>
+          <td>
+            <div>Dr. ${escapeHtml(a.doctorName)}</div>
+            <div class="subtext">${escapeHtml(a.specialization)}</div>
+          </td>
+          <td>${formatDateTime(a.dateTime)}</td>
+          <td><span class="badge badge-${a.status}">${a.status}</span></td>
+          <td>
+            <div class="actions">
+              ${a.status === 'SCHEDULED' ? `
+                <button class="btn-sm btn-complete" onclick="updateStatus(${a.id}, 'complete')">Complete</button>
+                <button class="btn-sm btn-cancel" onclick="updateStatus(${a.id}, 'cancel')">Cancel</button>
+              ` : `<span class="subtext">—</span>`}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/state');
+      const state = await res.json();
+      renderState(state);
+    }
+
+    async function updateStatus(appointmentId, action) {
+      try {
+        const fd = new FormData();
+        fd.append('appointmentId', appointmentId);
+        await postForm(`/api/appointments/${action}`, fd);
+        showToast(`Appointment #${appointmentId} ${action === 'cancel' ? 'cancelled' : 'completed'}.`);
+        await loadState();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    document.getElementById('book-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await postForm('/api/appointments', new FormData(e.target));
+        showToast('Appointment booked successfully.');
+        await loadState();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('patient-tab').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await postForm('/api/patients', new FormData(e.target));
+        e.target.reset();
+        showToast('Patient created.');
+        await loadState();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('doctor-tab').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await postForm('/api/doctors', new FormData(e.target));
+        e.target.reset();
+        showToast('Doctor created.');
+        await loadState();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).style.display = 'block';
+      });
+    });
+
+    setDefaultDateTime();
+    loadState();
+  </script>
+</body>
+</html>

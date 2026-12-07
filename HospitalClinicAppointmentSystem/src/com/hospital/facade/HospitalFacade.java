@@ -84,6 +84,10 @@ public class HospitalFacade {
         appointmentService.cancelAppointment(appointmentId);
     }
 
+    public void completeAppointment(int appointmentId) {
+        appointmentService.completeAppointment(appointmentId);
+    }
+
     public List<Appointment> getAllAppointments() {
         return appointmentService.getAllAppointments();
     }
