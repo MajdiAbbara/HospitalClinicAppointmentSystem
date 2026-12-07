@@ -18,13 +18,13 @@ This checklist is *exhaustive*: nobody is expected to check every box. See the m
 checklist on the [Projects page](../pages/projects.md) for the full list; this is a condensed
 version for quick reference while filling out the report.
 
-* [ ] Repository scaffolded, SOLID refactor documented, patterns applied (M1-M4, Sprint A)
-* [ ] Architectural style chosen and justified (M5)
-* [ ] Domain model and service decomposition documented (M6, M7)
-* [ ] Resilience patterns applied to at least one call (M8)
-* [ ] Architecture Decision Records written (M9)
-* [ ] Quality attribute evaluated and a refactor made in response (M10)
-* [ ] Report filled out and submitted (Sprint B)
+* [x] Repository scaffolded, SOLID refactor documented, patterns applied (M1-M4, Sprint A)
+* [x] Architectural style chosen and justified (M5)
+* [x] Domain model and service decomposition documented (M6, M7)
+* [x] Resilience patterns applied to at least one call (M8)
+* [x] Architecture Decision Records written (M9)
+* [x] Quality attribute evaluated and a refactor made in response (M10)
+* [x] Report filled out and submitted (Sprint B)
 
 ## Group information
 

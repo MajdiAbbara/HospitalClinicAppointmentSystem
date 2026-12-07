@@ -66,4 +66,35 @@ Manual console tests verified successful booking, rejection of a conflicting boo
 
 ## 8. Current Limitations
 
-The application is currently a console-based prototype. Appointment data is stored in memory and is not retained after the application closes. No external notification provider or persistent database is currently integrated.
+The application stores appointment data in memory (using `InMemoryAppointmentRepository`), so data is not retained after the application closes. No external notification provider or persistent database is currently integrated.
+
+## 9. How to Run
+
+### Option 1: Built-in Web UI (Recommended)
+
+Run from the `HospitalClinicAppointmentSystem` project root directory so the server can locate `web/index.html`:
+
+**PowerShell (Windows):**
+```powershell
+cd HospitalClinicAppointmentSystem
+mkdir bin -Force
+$files = Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { $_.FullName }
+javac -d bin $files
+java -cp bin com.hospital.app.WebUiMain
+```
+
+**Bash (macOS / Linux):**
+```bash
+cd HospitalClinicAppointmentSystem
+mkdir -p bin
+javac -d bin $(find src -name "*.java")
+java -cp bin com.hospital.app.WebUiMain
+```
+
+Open `http://localhost:8085` in your browser (or run `com.hospital.app.WebUiMain` directly from Eclipse/IntelliJ).
+
+### Option 2: Console Demo
+
+```bash
+java -cp bin com.hospital.app.Main
+```
